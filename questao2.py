@@ -104,3 +104,111 @@ class ListaEncadeada:
             elementos.append(atual.dado)
             atual = atual.prox
         return elementos
+    
+    def insere(self, pos, valor):
+            """Insere um elemento na posição desejada"""
+            if pos < 0 or pos > self.n:
+                raise IndexError("Posição inválida")
+            
+            # Criamos um novo Nó            
+            novo = No(valor)
+            
+            # Insere no inicio
+            if pos == 0:  
+                novo.prox = self.head
+                self.head = novo
+            else:
+                # percorre a lista até a posição pos-1
+                atual = self.head
+                for _ in range(pos-1):
+                    atual = atual.prox
+                # Insere o novo nó na posição desejada
+                novo.prox = atual.prox
+                atual.prox = novo
+    
+            self.n += 1
+
+    def remove(self, pos):
+        """Remove remover um elemento de uma determinada posição, desde que seja válida (0 <= pos < n)"""
+        if pos < 0 or pos >= self.n:
+            raise IndexError("Posição inválida")
+
+        if pos == 0:
+            removido = self.head
+            self.head = self.head.prox
+        else:
+            anterior = self.head
+            for _ in range(pos - 1):
+                anterior = anterior.prox
+            removido = anterior.prox
+            anterior.prox = removido.prox
+
+        self.n -= 1
+        return removido.dado
+
+def teste():
+    """Função de teste"""
+
+    # Criar lista
+    lista = ListaEncadeada()
+    print("Lista criada. Está vazia?", lista.vazia())
+    print("Complexidade: vazia() = O(1), tamanho (n) = O(1)\n")
+
+    # Testar inserções no final 
+    print("Inserindo no final = O(n)")
+    for i in [10, 20, 30]:
+        lista.insere_fim(i)
+        print(f"Depois de inserir {i}: {lista.exibir()}")
+    print()
+
+    # Testar inserção no início 
+    print("Inserindo no início = O(1)")
+    lista.insere(0, 5)
+    print(lista.exibir(), "\n")
+
+    # Testar inserção no meio
+    print("Inserindo 15 na posição 2 = O(n)")
+    lista.insere(2, 15)
+    print(lista.exibir(), "\n")
+
+    # Testar get
+    print("Pegar elemento na posição 2 = O(n):", lista.get(2))
+    print("Pegae elemento na posição 0 = O(1):", lista.get(0))
+    print()
+
+    # Testar pesquisa
+    print("Posição 20? O(n):", lista.pesquisa(20))
+    print("Pesquisa elemento 99 (não existe) = O(n):", lista.pesquisa(99), "\n")
+
+    # Testar remoção de posição no meio
+    print("Removendo posição 2  = O(n):", lista.remove_pos(2))
+    print(lista.exibir(), "\n")
+
+    # Testar remoção do início 
+    print("Removendo início = O(1):", lista.remove_pos(0))
+    print(lista.exibir(), "\n")
+
+    # Testar remoção do final 
+    print("Removendo último = O(n):", lista.remove_pos(lista.n - 1))
+    print(lista.exibir(), "\n")
+
+    # Testar remoção por valor
+    print("Inserindo novamente 40 no fim e 50 no fim")
+    lista.insere_fim(40)
+    lista.insere_fim(50)
+    print(lista.exibir())
+
+    print("Removendo valor 40 = O(n)")
+    lista.remover(40)
+    print(lista.exibir(), "\n")
+
+    # Testar esvaziar a lista
+    print("Removendo todos elementos para esvaziar a lista = O(n)")
+    while not lista.vazia():
+        removido = lista.remove_pos(0)
+        print("Removeu:", removido, "→ Lista agora:", lista.exibir())
+
+    print("\nTeste concluído.")
+
+if __name__ == "__main__":
+    teste()   
